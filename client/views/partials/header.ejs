@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="en">
+<html lang="pt-BR">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Bootstrap demo</title>
+    <title>PetShop System</title>
     <!-- IMPORTAÇÃO DO CSS DO BOOTSTRAP -->
     <link
       href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.1/dist/css/bootstrap.min.css"
@@ -12,13 +12,13 @@
       crossorigin="anonymous"
     />
   </head>
-  <body class=" d-flex flex-column min-vh-100 ">
+  <body class="d-flex flex-column min-vh-100">
     
     <header class="bg-warning text-center">
-      <!-- UMA BARRA DE NAVEGAÇÃO -->
+      <!-- BARRA DE NAVEGAÇÃO -->
       <nav class="navbar sm:navbar-expand bg-1" data-bs-theme="dark">
         <div class="container-fluid">
-          <a class="navbar-brand" href="/usuarios">C&G SOLUTIONS</a>
+          <a class="navbar-brand" href="/pets">PETSHOP C&G</a>
           <button class="btn-icon navbar-toggler" type="button" data-bs-toggle="drawer" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
             <span class="navbar-toggler-icon" aria-hidden="true"></span>
           </button>
@@ -27,32 +27,32 @@
               <h5 class="drawer-title" id="navbarNavLabel">Menu</h5>
               <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="Close"></button>
             </div>
-            <div class="drawer-body">
+            <div class="drawer-body d-flex justify-content-between align-items-center w-100">
               <ul class="navbar-nav">
                 <li class="nav-item">
-                  <a class="nav-link active" aria-current="page" href="/livros">Livros</a>
+                  <a class="nav-link active" aria-current="page" href="/pets">Pets</a>
                 </li>
                 <li class="nav-item">
-                  <a class="nav-link" href="/usuarios">Usuários</a>
+                  <a class="nav-link" href="/tutores">Tutores</a>
                 </li>
-                <li class="nav-item">
-                  <a class="nav-link" href="/emprestimos">Empréstimos</a>
-                </li>
-                <!-- <li class="nav-item">
-                  <a class="nav-link disabled" aria-disabled="true">Disabled</a>
-                </li> -->
               </ul>
-              <!-- CONDIÇÃO SE TIVER UM USUÁRIO LOGADO -->
-              <% if (usuario) { %>
-                <!-- MOSTRAR O NOME -->
-                <b> Olá, <%= usuario.nome %> </b>
-                <!-- BOTÃO DE LOGOUT -->
-                <a href="/login"> 
-                  <button class="btn-solid theme-danger"> 
-                    Logout 
-                  </button> 
-                </a>
-              <% } %>
+
+              <!-- INFORMA QUEM ESTÁ LOGADO NA NAV -->
+              <div class="d-flex align-items-center gap-3">
+                <% if (usuario) { %>
+                  <span class="text-white">
+                    Olá, <b><%= usuario.nome %></b> (CPF: <%= usuario.cpf %>)
+                  </span>
+                  <a href="/login">
+                    <button class="btn-solid theme-danger">Logout</button>
+                  </a>
+                <% } else { %>
+                  <span class="text-white">Visitante</span>
+                  <a href="/login">
+                    <button class="btn-solid theme-accent">Login</button>
+                  </a>
+                <% } %>
+              </div>
 
             </div>
           </dialog>

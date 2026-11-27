@@ -1,0 +1,64 @@
+<%- include('../partials/header') %>
+
+<main class="container my-4 flex-grow-1">
+  <h1 class="titulo-petshop">EDITAR AGENDAMENTO</h1>
+
+  <div class="d-flex flex-column col-md-8">
+    <form action="/agendamentos/editar/<%= agendamentoEditado.id_agendamento %>" method="post">
+      <div class="form-group mb-3">
+        <label for="id_pet">Pet (Tutor / CPF):</label>
+        <select name="id_pet" id="id_pet" class="form-control" required>
+          <% listaPets.forEach(pet => { %>
+            <option value="<%= pet.id_pet %>" <%= pet.id_pet === agendamentoEditado.id_pet ? 'selected' : '' %>>
+              <%= pet.nome %> (<%= pet.especie %>) — Tutor: <%= pet.nome_tutor %> (CPF: <%= pet.cpf_tutor %>)
+            </option>
+          <% }) %>
+        </select>
+      </div>
+
+      <div class="form-group mb-3">
+        <label for="servico">Serviço:</label>
+        <select name="servico" id="servico" class="form-control" required>
+          <option value="Banho" <%= agendamentoEditado.servico === 'Banho' ? 'selected' : '' %>>Banho</option>
+          <option value="Tosa" <%= agendamentoEditado.servico === 'Tosa' ? 'selected' : '' %>>Tosa</option>
+          <option value="Banho e Tosa" <%= agendamentoEditado.servico === 'Banho e Tosa' ? 'selected' : '' %>>Banho e Tosa</option>
+          <option value="Consulta Veterinária" <%= agendamentoEditado.servico === 'Consulta Veterinária' ? 'selected' : '' %>>Consulta Veterinária</option>
+          <option value="Vacinação" <%= agendamentoEditado.servico === 'Vacinação' ? 'selected' : '' %>>Vacinação</option>
+        </select>
+      </div>
+
+      <div class="form-group mb-3">
+        <label for="data_agendamento">Data:</label>
+        <input
+          type="date"
+          name="data_agendamento"
+          id="data_agendamento"
+          value="<%= new Date(agendamentoEditado.data_agendamento).toISOString().split('T')[0] %>"
+          class="form-control"
+          required
+        />
+      </div>
+
+      <div class="form-group mb-3">
+        <label for="horario">Horário:</label>
+        <input type="time" name="horario" id="horario" value="<%= agendamentoEditado.horario %>" class="form-control" required />
+      </div>
+
+      <div class="form-group mb-3">
+        <label for="status">Status:</label>
+        <select name="status" id="status" class="form-control">
+          <option value="Agendado" <%= agendamentoEditado.status === 'Agendado' ? 'selected' : '' %>>Agendado</option>
+          <option value="Em Atendimento" <%= agendamentoEditado.status === 'Em Atendimento' ? 'selected' : '' %>>Em Atendimento</option>
+          <option value="Concluído" <%= agendamentoEditado.status === 'Concluído' ? 'selected' : '' %>>Concluído</option>
+          <option value="Cancelado" <%= agendamentoEditado.status === 'Cancelado' ? 'selected' : '' %>>Cancelado</option>
+        </select>
+      </div>
+
+      <button type="submit" class="btn-laranja mt-2">
+        Salvar Alterações
+      </button>
+    </form>
+  </div>
+</main>
+
+<%- include('../partials/footer') %>

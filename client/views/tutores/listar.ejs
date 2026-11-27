@@ -1,0 +1,47 @@
+<%- include('../partials/header') %>
+
+<main class="container my-2 flex-grow-1">
+  <h1 class="text-center">LISTA DE TUTORES</h1>
+
+  <a href="/tutores/cadastrar">
+    <button class="btn-solid theme-accent">+ Novo Tutor</button>
+  </a>
+
+  <table class="table mt-4 table-bordered border-danger theme-danger fg-primary">
+    <thead>
+      <tr>
+        <th scope="col">ID</th>
+        <th scope="col">Nome</th>
+        <th scope="col">CPF</th>
+        <th scope="col">Telefone</th>
+        <th scope="col">Email</th>
+        <th scope="col">Ações</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% listaTutores.forEach(tutor => { %>
+        <tr>
+          <td><%= tutor.id_tutor %></td>
+          <td><%= tutor.nome %></td>
+          <td><%= tutor.cpf %></td>
+          <td><%= tutor.telefone %></td>
+          <td><%= tutor.email %></td>
+          <td class="d-flex justify-content-center gap-3">
+            <a href="/tutores/editar/<%= tutor.id_tutor %>">
+              <button class="btn-solid theme-warning">Editar</button>
+            </a>
+            <form
+              action="/tutores/deletar/<%= tutor.id_tutor %>"
+              method="post"
+              onsubmit="return confirm('Deseja realmente excluir este tutor?')"
+            >
+              <button type="submit" class="btn-solid theme-danger">Excluir</button>
+            </form>
+          </td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+</main>
+
+<%- include('../partials/footer') %>

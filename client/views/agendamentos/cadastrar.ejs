@@ -1,0 +1,57 @@
+<%- include('../partials/header') %>
+
+<main class="container my-4 flex-grow-1">
+  <h1 class="titulo-petshop">NOVO AGENDAMENTO</h1>
+
+  <div class="d-flex flex-column col-md-8">
+    <form action="/agendamentos/cadastrar" method="post">
+      <div class="form-group mb-3">
+        <label for="id_pet">Pet (Tutor / CPF):</label>
+        <select name="id_pet" id="id_pet" class="form-control" required>
+          <% listaPets.forEach(pet => { %>
+            <option value="<%= pet.id_pet %>">
+              <%= pet.nome %> (<%= pet.especie %>) — Tutor: <%= pet.nome_tutor %> (CPF: <%= pet.cpf_tutor %>)
+            </option>
+          <% }) %>
+        </select>
+      </div>
+
+      <div class="form-group mb-3">
+        <label for="servico">Serviço:</label>
+        <select name="servico" id="servico" class="form-control" required>
+          <option value="Banho">Banho</option>
+          <option value="Tosa">Tosa</option>
+          <option value="Banho e Tosa">Banho e Tosa</option>
+          <option value="Consulta Veterinária">Consulta Veterinária</option>
+          <option value="Vacinação">Vacinação</option>
+        </select>
+      </div>
+
+      <div class="form-group mb-3">
+        <label for="data_agendamento">Data:</label>
+        <input type="date" name="data_agendamento" id="data_agendamento" class="form-control" required />
+      </div>
+
+      <div class="form-group mb-3">
+        <label for="horario">Horário:</label>
+        <input type="time" name="horario" id="horario" class="form-control" required />
+      </div>
+
+      <div class="form-group mb-3">
+        <label for="status">Status:</label>
+        <select name="status" id="status" class="form-control">
+          <option value="Agendado">Agendado</option>
+          <option value="Em Atendimento">Em Atendimento</option>
+          <option value="Concluído">Concluído</option>
+          <option value="Cancelado">Cancelado</option>
+        </select>
+      </div>
+
+      <button type="submit" class="btn-laranja mt-2">
+        Salvar Agendamento
+      </button>
+    </form>
+  </div>
+</main>
+
+<%- include('../partials/footer') %>

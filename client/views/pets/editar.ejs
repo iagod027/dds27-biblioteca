@@ -1,0 +1,52 @@
+<%- include('../partials/header') %>
+
+<main class="container my-2 flex-grow-1">
+  <h1 class="fg-accent fs-6x1">EDITAR PET</h1>
+
+  <div class="d-flex flex-column">
+    <form action="/pets/editar/<%= petEditado.id_pet %>" method="post">
+      <div class="form-group mb-2">
+        <label for="nome">Nome do Pet:</label>
+        <input type="text" name="nome" id="nome" value="<%= petEditado.nome %>" class="form-control" required />
+      </div>
+
+      <div class="form-group mb-2">
+        <label for="especie">Espécie:</label>
+        <select name="especie" id="especie" class="form-control">
+          <option value="Cachorro" <%= petEditado.especie === 'Cachorro' ? 'selected' : '' %>>Cachorro</option>
+          <option value="Gato" <%= petEditado.especie === 'Gato' ? 'selected' : '' %>>Gato</option>
+          <option value="Ave" <%= petEditado.especie === 'Ave' ? 'selected' : '' %>>Ave</option>
+          <option value="Roedor" <%= petEditado.especie === 'Roedor' ? 'selected' : '' %>>Roedor</option>
+          <option value="Outro" <%= petEditado.especie === 'Outro' ? 'selected' : '' %>>Outro</option>
+        </select>
+      </div>
+
+      <div class="form-group mb-2">
+        <label for="raca">Raça:</label>
+        <input type="text" name="raca" id="raca" value="<%= petEditado.raca %>" class="form-control" required />
+      </div>
+
+      <div class="form-group mb-2">
+        <label for="idade">Idade (anos):</label>
+        <input type="number" name="idade" id="idade" min="0" value="<%= petEditado.idade %>" class="form-control" required />
+      </div>
+
+      <div class="form-group mb-2">
+        <label for="id_tutor">Tutor Responsável:</label>
+        <select name="id_tutor" id="id_tutor" class="form-control" required>
+          <% listaTutores.forEach(tutor => { %>
+            <option value="<%= tutor.id_tutor %>" <%= tutor.id_tutor === petEditado.id_tutor ? 'selected' : '' %>>
+              <%= tutor.nome %> - CPF: <%= tutor.cpf %>
+            </option>
+          <% }) %>
+        </select>
+      </div>
+
+      <button type="submit" class="btn-subtle theme-warning mt-3">
+        Salvar Alterações
+      </button>
+    </form>
+  </div>
+</main>
+
+<%- include('../partials/footer') %>

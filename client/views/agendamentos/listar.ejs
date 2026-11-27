@@ -1,0 +1,53 @@
+<%- include('../partials/header') %>
+
+<main class="container my-4 flex-grow-1">
+  <h1 class="text-center titulo-petshop">AGENDAMENTOS DO PETSHOP</h1>
+
+  <div class="text-center my-3">
+    <a href="/agendamentos/cadastrar">
+      <button class="btn-laranja">+ Novo Agendamento</button>
+    </a>
+  </div>
+
+  <table class="table mt-4 tabela-petshop">
+    <thead>
+      <tr>
+        <th scope="col">ID</th>
+        <th scope="col">Pet</th>
+        <th scope="col">Tutor (CPF)</th>
+        <th scope="col">Serviço</th>
+        <th scope="col">Data</th>
+        <th scope="col">Horário</th>
+        <th scope="col">Status</th>
+        <th scope="col" class="text-center">Ações</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% listaAgendamentos.forEach(agendamento => { %>
+        <tr>
+          <td><%= agendamento.id_agendamento %></td>
+          <td><%= agendamento.nome_pet %> (<%= agendamento.especie %>)</td>
+          <td><%= agendamento.nome_tutor %> (<%= agendamento.cpf_tutor %>)</td>
+          <td><%= agendamento.servico %></td>
+          <td><%= new Date(agendamento.data_agendamento).toLocaleDateString('pt-BR') %></td>
+          <td><%= agendamento.horario %></td>
+          <td><b><%= agendamento.status %></b></td>
+          <td class="d-flex justify-content-center gap-2">
+            <a href="/agendamentos/editar/<%= agendamento.id_agendamento %>">
+              <button class="btn btn-sm btn-warning">Editar</button>
+            </a>
+            <form
+              action="/agendamentos/deletar/<%= agendamento.id_agendamento %>"
+              method="post"
+              onsubmit="return confirm('Deseja realmente excluir este agendamento?')"
+            >
+              <button type="submit" class="btn btn-sm btn-danger">Excluir</button>
+            </form>
+          </td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+</main>
+
+<%- include('../partials/footer') %>
